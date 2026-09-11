@@ -4,17 +4,19 @@ import requests
 
 def get_access_review_audit(accesses_df):
   """
-  Simule la revue trimestrielle des accès utilisateurs.
-  Identifie les accès actifs nécessitant une re-certification.
+  Revue trimestrielle des accès (Audit 3 mois).
   """
-  if accesses_df.empty:
+  if accesses_df is None or accesses_df.empty:
     return accesses_df
 
-  review_due_df = accesses_df[accesses_df['status_access'] == 'ACTIVE'].copy()
-  review_due_df['next_review_date'] = '2026-09-30'
-  review_due_df['review_status'] = 'EN ATTENTE VALIDATION MANAGER'
+  status_column = (
+      'status_access' if 'status_access' in accesses_df.columns else 'status'
+  )
+  review_df = accesses_df[accesses_df[status_column] == 'ACTIVE'].copy()
+  review_df['Prochaine_Revue'] = '2026-09-30'
+  review_df['Statut_Audit'] = 'En attente validation RH/Manager'
 
-  return review_due_df
+  return review_df
 
 
 def run_iam_analytics():

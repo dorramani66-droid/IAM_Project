@@ -1,0 +1,36 @@
+# Environnements Python
+.venv/
+venv/
+venv-*/
+.env
+.env.*
+!.env.example
+
+# Caches et artefacts Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Django et donnees locales
+*.log
+db.sqlite3
+media/
+staticfiles/
+
+# Artefacts d'analyse generes
+kpi_*.png
+
+# IDE et systeme
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Autres outils de build
+node_modules/
+build/
+dist/
+target/

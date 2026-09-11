@@ -81,19 +81,22 @@ try:
       'de re-certification RH & Management.'
   )
 
-  review_df = get_access_review_audit(df_accesses)
-  review_columns = [
-      'user_name',
-      'department',
-      'application_name',
-      'role_name',
-      'next_review_date',
-      'review_status',
-  ]
-  if review_df.empty:
-    st.success('Aucun accès actif ne nécessite actuellement de revue.')
-  else:
-    st.dataframe(review_df[review_columns], use_container_width=True)
+  if not df_accesses.empty:
+    review_df = get_access_review_audit(df_accesses)
+    if not review_df.empty:
+      st.dataframe(
+          review_df[[
+              'user_name',
+              'department',
+              'application_name',
+              'role_name',
+              'Prochaine_Revue',
+              'Statut_Audit',
+          ]],
+          use_container_width=True,
+      )
+    else:
+      st.success('Aucun accès actif ne nécessite actuellement de revue.')
 
   st.divider()
 
